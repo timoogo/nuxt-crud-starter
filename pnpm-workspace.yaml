@@ -4,3 +4,5 @@ saveExact: true
 allowBuilds:
   esbuild: true
   lefthook: true
+
+verifyDepsBeforeRun: warn
