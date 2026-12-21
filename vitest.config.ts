@@ -7,6 +7,7 @@ export default defineConfig({
       provider: "v8",
       enabled: false,
       clean: true,
+      reportOnFailure: true,
       reportsDirectory: "./coverage",
       reporter: ["text", "html", "lcov"],
 

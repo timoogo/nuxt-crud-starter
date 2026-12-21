@@ -1,8 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const isCI = Boolean(process.env["CI"]);
+
+const host = "127.0.0.1";
 const port = 43127;
-const baseURL = `http://127.0.0.1:${port}`;
+const baseURL = `http://${host}:${port}`;
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -45,8 +47,17 @@ export default defineConfig({
   ],
 
   webServer: {
-    command: `pnpm dev --host 127.0.0.1 --port ${port}`,
+    command: isCI
+      ? "node .output/server/index.mjs"
+      : `pnpm dev --host ${host} --port ${port}`,
+
     url: baseURL,
+
+    env: {
+      NITRO_HOST: host,
+      NITRO_PORT: String(port),
+    },
+
     reuseExistingServer: false,
     timeout: 120_000,
   },
