@@ -22,7 +22,17 @@
     "format:check": "prettier --check .",
     "typecheck": "nuxt typecheck",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check",
-    "fix": "pnpm lint:fix && pnpm format"
+    "fix": "pnpm lint:fix && pnpm format",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:debug": "playwright test --debug",
+    "test:e2e:report": "playwright show-report",
+    "test:coverage": "vitest run --coverage",
+    "test:all": "pnpm test && pnpm test:e2e"
   },
   "dependencies": {
     "nuxt": "4.7.1",
@@ -33,11 +43,17 @@
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@nuxt/eslint": "1.17.0",
+    "@nuxt/test-utils": "4.5.0",
+    "@playwright/test": "1.66.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "@vue/test-utils": "2.6.0",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
+    "happy-dom": "21.0.4",
     "lefthook": "2.3.3",
     "prettier": "3.10.3",
     "typescript": "6.0.3",
+    "vitest": "5.1.2",
     "vue-tsc": "3.4.4"
   }
 }

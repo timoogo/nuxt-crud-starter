@@ -28,5 +28,13 @@ export default defineNuxtConfig({
         forceConsistentCasingInFileNames: true,
       },
     },
+
+    nodeTsConfig: {
+      include: [
+        "../tests/**/*.ts",
+        "../vitest.config.ts",
+        "../playwright.config.ts",
+      ],
+    },
   },
 });
